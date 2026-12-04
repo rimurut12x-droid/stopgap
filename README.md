@@ -19,6 +19,8 @@ Stopgap replays your stop on **every minute of a token's real trading history**
   permanent delegate, pause) can stop the exit from filling at all,
 - and how all of that compares with a live Jupiter route right now.
 
+**Demo video (1 min):** https://youtu.be/Hijh0ZIE7uA
+
 ![Stopgap result](docs/screenshot-result.png)
 
 Built for **Long Tail: a CoinGecko API hackathon on Solana**, Trading & Financial
