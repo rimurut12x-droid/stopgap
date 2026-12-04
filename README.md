@@ -25,7 +25,24 @@ Built for **Long Tail: a CoinGecko API hackathon on Solana**, Trading & Financia
 Markets track. Everything here was built from 4 Dec 2026. It is read-only: it never
 signs, trades or holds funds.
 
-<!-- LEAGUE -->
+## What it found on today's trending tokens
+
+`npm run league` on CoinGecko's trending Solana pools (4 Dec 2026, 06:31 UTC, 9 tokens
+with enough history, public API). A 20% stop, sold by a keeper at the close of the
+minute it was hit, replayed from every minute of each token's deepest pool:
+
+- It fired on every one of the 9 tokens.
+- On the median token the **worst fill was −29.9%**, and the full exit of a $1,000
+  position (fill, depth, pool fee) cost **23.8%**, not 20%.
+- On the median token, **65% of stop-outs were followed by the price coming back to
+  the entry** within the horizon: the stop sold near the bottom.
+- Worst case: QEPE. Average keeper fill **−31.8%**, worst **−45.7%**, one minute that
+  fell 51%, and the price came back after 99% of stop-outs.
+
+![League table](docs/screenshot-league.png)
+
+Full table: [docs/LEAGUE.md](docs/LEAGUE.md). Example result: [docs/sample-check.json](docs/sample-check.json)
+(open it in the app with **See an example**).
 
 ## How it works
 
