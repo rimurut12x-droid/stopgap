@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stopgap: what your stop-loss really fills at</title>
+  <meta name="description" content="Replay a stop-loss on every minute of a Solana token's real trading history. See how often it fires, how far past the stop it fills, and what the exit costs after depth and fees." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" /><span>Stopgap</span></a>
+    <nav><a href="#league" id="nav-league">League</a><a href="https://github.com/rimurut12x-droid/stopgap" target="_blank" rel="noopener">GitHub</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Your stop-loss is a wish.<br /><em>Here is what it fills at.</em></h1>
+      <p class="lede">On thin Solana tokens, price does not walk down to your stop. It jumps past it. Stopgap replays your stop on every minute of a token's real trading history and prices the exit: the gap, the pool depth and the fees.</p>
+
+      <form id="form" class="form">
+        <label class="wide">Token address
+          <input id="mint" autocomplete="off" spellcheck="false" placeholder="Solana token mint" required />
+        </label>
+        <label>Position (USD)
+          <input id="size" type="number" min="1" step="any" value="1000" />
+        </label>
+        <label>Stop distance (%)
+          <input id="stop" type="number" min="1" max="90" step="any" value="20" />
+        </label>
+        <button class="btn primary" type="submit">Test my stop</button>
+      </form>
+      <div class="quick">
+        <span>Or:</span>
+        <button type="button" class="chip" id="sample">See an example</button>
+        <button type="button" class="chip" id="wallet-btn">Check my wallet's positions</button>
+      </div>
+      <form id="wallet-form" class="form wallet" hidden>
+        <label class="wide">Wallet address
+          <input id="wallet" autocomplete="off" spellcheck="false" placeholder="Paste a Solana wallet, or connect one" />
+        </label>
+        <button type="button" class="btn ghost" id="connect">Connect wallet</button>
+        <button class="btn primary" type="submit">Load positions</button>
+      </form>
+      <ul id="holdings" class="holdings" hidden></ul>
+    </section>
+
+    <section id="busy" class="card busy" hidden><div class="bar"><i></i></div><p id="busy-text">Working…</p></section>
+    <section id="error" class="error" hidden></section>
+
+    <section id="result" hidden>
+      <div class="card headline" id="headline"></div>
+      <div class="grid2">
+        <div class="card" id="exit"></div>
+        <div class="card" id="chain"></div>
+      </div>
+      <div class="card"><h3>Price, and where your stop would have fired</h3><div id="chart"></div><p class="small" id="chart-note"></p></div>
+      <div class="card"><h3>Every stop distance, replayed</h3><div class="scroll"><table id="table"></table></div><p class="small" id="table-note"></p></div>
+      <div class="card"><h3>Worst fills</h3><ul id="worst" class="worst"></ul></div>
+      <p class="attr" id="attr"></p>
+    </section>
+
+    <section id="league" class="card league" hidden></section>
+  </main>
+
+  <footer class="foot">Stopgap is read-only: it never signs or trades. Market data provided by <a href="https://www.coingecko.com?utm_source=stopgap&utm_medium=referral" target="_blank" rel="noopener">CoinGecko</a>. Not financial advice. MIT licensed.</footer>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

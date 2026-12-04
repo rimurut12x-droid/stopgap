@@ -1,0 +1,20 @@
+{
+  "name": "stopgap",
+  "version": "0.1.0",
+  "description": "What your stop-loss really fills at on a Solana token: replayed on CoinGecko minute candles, priced with pool depth, fees and on-chain mint checks.",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/",
+    "check": "node scripts/check.mjs",
+    "league": "node scripts/league.mjs"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@solana/web3.js": "^1.99.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
