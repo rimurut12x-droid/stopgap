@@ -26,7 +26,7 @@ async function getJson(url) {
 // ---------- checks ----------
 $('#form').addEventListener('submit', (e) => {
   e.preventDefault();
-  check($('#mint').value.trim(), Number($('#size').value), Number($('#stop').value));
+  void check($('#mint').value.trim(), Number($('#size').value), Number($('#stop').value));
 });
 
 async function check(mint, size, stop) {
