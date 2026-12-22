@@ -158,7 +158,7 @@ $('#connect').addEventListener('click', async () => {
 });
 $('#wallet-form').addEventListener('submit', (e) => {
   e.preventDefault();
-  loadWallet();
+  loadWallet().catch(err => showError(err?.message || 'Failed to load wallet'));
 });
 async function loadWallet() {
   showError('');
