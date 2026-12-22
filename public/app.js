@@ -206,7 +206,7 @@ async function loadLeague() {
     /* no league yet */
   }
 }
-loadLeague();
+void loadLeague();
 
 const qs = new URLSearchParams(location.search);
 if (qs.get('mint')) {
