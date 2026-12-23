@@ -190,11 +190,11 @@ async function loadLeague() {
     const { summary, rows } = await getJson('/api/league');
     const el = $('#league');
     el.hidden = false;
-    el.innerHTML = `<h3>League: a ${summary.stopPct}% stop on ${summary.tokens} trending Solana tokens</h3>
-      <p class="small">CoinGecko trending pools, ${summary.generatedAt.slice(0, 16).replace('T', ' ')} UTC. When the stop fired and a keeper sold a minute later, the median token lost <strong>${f(summary.medianAvgLossPct)}%</strong> on average and <strong>${f(summary.medianWorstLossPct)}%</strong> at worst. Click a row to test it live.</p>
+    el.innerHTML = `<h3>League: a ${esc(summary.stopPct)}% stop on ${esc(summary.tokens)} trending Solana tokens</h3>
+      <p class="small">CoinGecko trending pools, ${esc(summary.generatedAt.slice(0, 16).replace('T', ' '))} UTC. When the stop fired and a keeper sold a minute later, the median token lost <strong>${esc(f(summary.medianAvgLossPct))}%</strong> on average and <strong>${esc(f(summary.medianWorstLossPct))}%</strong> at worst. Click a row to test it live.</p>
       <div class="scroll"><table><tr><th>Token</th><th>Liquidity</th><th>Fired on</th><th>Sold below stop</th><th>Keeper avg</th><th>Keeper worst</th><th>Came back</th><th>Mint risks</th></tr>
       ${rows
-        .map((x) => `<tr data-mint="${x.mint}" style="cursor:pointer"><td>${esc(x.symbol)}</td><td>${usd(x.depthUsd)}</td><td>${f(x.hitRatePct, 0)}%</td><td>${x.avgLossPct != null ? f(x.belowStopPct, 0) + '%' : '–'}</td><td>${x.avgLossPct != null ? '−' + f(x.avgLossPct) + '%' : 'never'}</td><td>${x.maxLossPct != null ? '−' + f(x.maxLossPct) + '%' : '–'}</td><td>${x.whipsawPct != null ? f(x.whipsawPct, 0) + '%' : '–'}</td><td>${esc(x.risks.join(', ') || 'none')}</td></tr>`)
+        .map((x) => `<tr data-mint="${esc(x.mint)}" style="cursor:pointer"><td>${esc(x.symbol)}</td><td>${esc(usd(x.depthUsd))}</td><td>${esc(f(x.hitRatePct, 0))}%</td><td>${x.avgLossPct != null ? esc(f(x.belowStopPct, 0)) + '%' : '–'}</td><td>${x.avgLossPct != null ? '−' + esc(f(x.avgLossPct)) + '%' : 'never'}</td><td>${x.maxLossPct != null ? '−' + esc(f(x.maxLossPct)) + '%' : '–'}</td><td>${x.whipsawPct != null ? esc(f(x.whipsawPct, 0)) + '%' : '–'}</td><td>${esc(x.risks.join(', ') || 'none')}</td></tr>`)
         .join('')}</table></div>`;
     el.querySelectorAll('tr[data-mint]').forEach((tr) =>
       tr.addEventListener('click', () => {
