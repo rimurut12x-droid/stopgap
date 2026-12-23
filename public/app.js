@@ -199,7 +199,7 @@ async function loadLeague() {
     el.querySelectorAll('tr[data-mint]').forEach((tr) =>
       tr.addEventListener('click', () => {
         $('#mint').value = tr.dataset.mint;
-        check(tr.dataset.mint, Number($('#size').value), Number($('#stop').value));
+        check(tr.dataset.mint, Number($('#size').value), Number($('#stop').value)).catch(err => console.error(err));
       }),
     );
   } catch {
