@@ -154,7 +154,7 @@ $('#connect').addEventListener('click', async () => {
   if (!p) return showError('No Solana wallet found in this browser. Paste an address instead.');
   const res = await p.connect({ onlyIfTrusted: false });
   $('#wallet').value = (res?.publicKey || p.publicKey).toString();
-  loadWallet();
+  loadWallet().catch(showError);
 });
 $('#wallet-form').addEventListener('submit', (e) => {
   e.preventDefault();
