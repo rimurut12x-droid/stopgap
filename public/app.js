@@ -213,7 +213,7 @@ if (qs.get('mint')) {
   $('#mint').value = qs.get('mint');
   if (qs.get('size')) $('#size').value = qs.get('size');
   if (qs.get('stop')) $('#stop').value = qs.get('stop');
-  check(qs.get('mint'), Number($('#size').value), Number($('#stop').value));
+  check(qs.get('mint'), Number($('#size').value), Number($('#stop').value)).catch(err => console.error(err));
 } else if (qs.get('sample')) {
   $('#sample').click();
 }
