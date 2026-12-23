@@ -174,7 +174,7 @@ async function loadWallet() {
       b.addEventListener('click', () => {
         $('#mint').value = b.dataset.mint;
         $('#size').value = b.dataset.size;
-        check(b.dataset.mint, Number(b.dataset.size), Number($('#stop').value));
+        void check(b.dataset.mint, Number(b.dataset.size), Number($('#stop').value));
       }),
     );
   } catch (err) {
