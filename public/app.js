@@ -158,7 +158,7 @@ $('#connect').addEventListener('click', async () => {
 });
 $('#wallet-form').addEventListener('submit', (e) => {
   e.preventDefault();
-  loadWallet();
+  loadWallet().catch(showError);
 });
 async function loadWallet() {
   showError('');
